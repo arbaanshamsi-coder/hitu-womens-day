@@ -1,0 +1,185 @@
+import { useState } from "react";
+import { motion } from "framer-motion";
+import { Card, CardContent } from "@/components/ui/card";
+import { Button } from "@/components/ui/button";
+
+
+const flowers = new Array(25).fill(0);
+const stars = new Array(40).fill(0);
+
+
+export default function WomensDayPage() {
+const [step, setStep] = useState(-1);
+const [hearts, setHearts] = useState([]);
+
+
+const messages = [
+"Happy Women's Day 🌸",
+"Today we celebrate strength, kindness, and courage.",
+"Women shape families, communities, and the future.",
+"But today… I celebrate YOU Hitu 💖",
+];
+
+
+const reasons = [
+"Your smile makes every day better",
+"You support me even when I doubt myself",
+"Your kindness is something rare",
+"You make ordinary moments feel special",
+"You are my favorite person in the world",
+];
+
+
+function spawnHeart(e) {
+const rect = e.currentTarget.getBoundingClientRect();
+const x = e.clientX - rect.left;
+const y = e.clientY - rect.top;
+
+
+const id = Date.now();
+setHearts((h) => [...h, { id, x, y }]);
+
+setTimeout(() => {
+  setHearts((h) => h.filter((heart) => heart.id !== id));
+}, 2000);
+
+
+
+}
+
+
+return (
+
+
+
+
+  {/* Background Music */}
+  <audio autoPlay loop>
+    <source src="/music.mp3" type="audio/mpeg" />
+  </audio>
+
+  {/* Stars */}
+  {stars.map((_, i) => (
+    <motion.div
+      key={i}
+      initial={{ opacity: 0 }}
+      animate={{ opacity: [0.2, 1, 0.2] }}
+      transition={{ duration: 3 + Math.random() * 3, repeat: Infinity }}
+      style={{
+        position: "absolute",
+        top: Math.random() * 100 + "%",
+        left: Math.random() * 100 + "%",
+        fontSize: "10px",
+      }}
+    >
+      ✨
+    </motion.div>
+  ))}
+
+  {/* Floating Flowers */}
+  {flowers.map((_, i) => (
+    <motion.div
+      key={"flower" + i}
+      initial={{ y: "110%", x: Math.random() * 100 + "%", opacity: 0 }}
+      animate={{ y: "-10%", opacity: [0, 1, 1, 0] }}
+      transition={{ duration: 12 + Math.random() * 10, repeat: Infinity, delay: Math.random() * 5 }}
+      className="absolute text-2xl"
+    >
+      🌸
+    </motion.div>
+  ))}
+
+  {/* Floating Hearts */}
+  {hearts.map((heart) => (
+    <motion.div
+      key={heart.id}
+      initial={{ opacity: 1, scale: 0.5, x: heart.x, y: heart.y }}
+      animate={{ y: heart.y - 120, opacity: 0, scale: 1.2 }}
+      transition={{ duration: 2 }}
+      className="absolute text-2xl pointer-events-none"
+    >
+      ❤️
+    </motion.div>
+  ))}
+
+  {/* Opening Screen */}
+  {step === -1 && (
+    <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} className="text-center space-y-6">
+      <h1 className="text-4xl font-bold">For Hitu 💖</h1>
+      <p className="text-lg">Tap the button… I made something special for you</p>
+      <Button className="rounded-2xl text-lg px-6 py-2" onClick={() => setStep(0)}>
+        Open Your Surprise
+      </Button>
+    </motion.div>
+  )}
+
+  {/* Message Flow */}
+  {step >= 0 && step < messages.length && (
+    <Card className="max-w-xl w-full text-center shadow-2xl rounded-2xl z-10">
+      <CardContent className="p-10">
+        <motion.h1
+          key={step}
+          initial={{ opacity: 0, y: 20 }}
+          animate={{ opacity: 1, y: 0 }}
+          className="text-3xl font-bold mb-6"
+        >
+          {messages[step]}
+        </motion.h1>
+
+        <Button onClick={() => setStep(step + 1)}>Next</Button>
+      </CardContent>
+    </Card>
+  )}
+
+  {/* Reasons Section */}
+  {step === messages.length && (
+    <Card className="max-w-xl w-full text-center shadow-2xl rounded-2xl z-10">
+      <CardContent className="p-10 space-y-6">
+        <h2 className="text-2xl font-bold">Reasons I Love You</h2>
+
+        {reasons.map((reason, i) => (
+          <motion.div
+            key={i}
+            initial={{ opacity: 0, x: -20 }}
+            animate={{ opacity: 1, x: 0 }}
+            transition={{ delay: i * 0.3 }}
+            className="bg-white/70 p-3 rounded-xl"
+          >
+            {reason}
+          </motion.div>
+        ))}
+
+        <Button onClick={() => setStep(step + 1)}>One More Thing</Button>
+      </CardContent>
+    </Card>
+  )}
+
+  {/* Final Love Letter */}
+  {step === messages.length + 1 && (
+    <Card className="max-w-xl w-full text-center shadow-2xl rounded-2xl z-10">
+      <CardContent className="p-10 space-y-6">
+
+        <div className="bg-white/70 rounded-2xl p-4 text-lg">
+          oh my hitu i love you so much, and i appreciate you every single moment of my life and this women's day i promise to always support your endevours and be your biggest fan forever and will always be by your side, ILYIKYCETU&lt;3
+        </div>
+
+        <img src="/hitu-photo.jpg" alt="Us together" className="rounded-2xl shadow-lg" />
+
+        <motion.div
+          initial={{ scale: 0 }}
+          animate={{ scale: 1 }}
+          transition={{ duration: 1 }}
+          className="text-2xl font-bold"
+        >
+          Forever your biggest fan 💖
+        </motion.div>
+      </CardContent>
+    </Card>
+  )}
+</div>
+
+
+
+);
+}
+
